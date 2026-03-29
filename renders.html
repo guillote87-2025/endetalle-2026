@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROMETEO 1 - Estudio Nelli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        @media print {
+            .no-print { display: none !important; }
+            .sidebar { display: none !important; }
+            .main-content { margin-left: 0 !important; padding: 0 !important; width: 100% !important; }
+            .print-area { box-shadow: none !important; border: none !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-50 flex">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar no-print w-64 bg-slate-900 text-slate-300 flex-shrink-0 fixed lg:relative z-50 h-screen shadow-2xl">
+        <div class="p-6">
+            <h2 class="text-white font-black text-2xl tracking-tighter uppercase italic border-b border-slate-700 pb-2">PROMETEO <span class="text-blue-500">1</span></h2>
+            <p class="text-[9px] text-slate-500 font-bold uppercase tracking-[0.2em] mt-2">Sistema de Gestión Arq.</p>
+        </div>
+        <nav class="mt-4 px-4 space-y-2">
+            <button onclick="showTab('presupuesto')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group">
+                <span class="text-lg">📄</span><span class="font-medium text-sm">Presupuestador</span>
+            </button>
+            <button onclick="showTab('calculadoras')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group">
+                <span class="text-lg">🧮</span><span class="font-medium text-sm">Matrices de Costo</span>
+            </button>
+            <button onclick="showTab('config')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group">
+                <span class="text-lg">⚙️</span><span class="font-medium text-sm">Configuración</span>
+            </button>
+        </nav>
+        <div class="absolute bottom-8 px-8 w-full">
+             <div class="bg-slate-800 p-3 rounded-lg border border-slate-700">
+                <p class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">N° Próx. Envío</p>
+                <p id="sidebarCounter" class="text-xl font-black text-blue-400 font-mono">001</p>
+             </div>
+        </div>
+    </aside>
+
+    <main class="main-content flex-1 min-h-screen overflow-y-auto">
+        <div class="max-w-5xl mx-auto py-8 px-6">
+
+            <!-- SECCIÓN: CONFIGURACIÓN -->
+            <section id="config" class="tab-content no-print">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-black mb-6 uppercase italic tracking-tighter">Ajustes del Sistema</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-4 bg-slate-50 rounded-xl border">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-2">Reiniciar/Ajustar Contador</label>
+                            <div class="flex gap-2">
+                                <input type="number" id="manualCounter" class="p-2 border rounded w-full text-sm font-mono" placeholder="Ej: 1">
+                                <button onclick="setManualCounter()" class="bg-slate-900 text-white px-4 rounded text-[10px] font-black uppercase">Fijar</button>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-2">Este número será el del próximo presupuesto que generes.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: CALCULADORAS -->
+            <section id="calculadoras" class="tab-content no-print">
+                <div class="space-y-6">
+                    <h2 class="text-2xl font-black text-slate-800 uppercase italic tracking-tighter">Matrices de Honorarios</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- MEDICIÓN -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-blue-600 uppercase text-xs mb-4 italic">📏 Relevamiento / Municipal</h3>
+                            <div class="space-y-3">
+                                <input type="number" id="medicionM2" placeholder="Metros Cuadrados (m2)" class="w-full p-2 border rounded text-sm">
+                                <div class="space-y-1">
+                                    <label class="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" id="chkGestion"> Gestión Municipal ($600.000)</label>
+                                    <label class="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" id="chkDiaMedicion"> Día de Medición ($120.000)</label>
+                                </div>
+                                <button onclick="calcMedicion()" class="w-full bg-blue-600 text-white font-bold py-2 rounded text-[10px] uppercase">Calcular e Insertar</button>
+                            </div>
+                        </div>
+                        <!-- ANTEPROYECTO -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-green-600 uppercase text-xs mb-4 italic">🎨 Anteproyecto Vivienda</h3>
+                            <div class="space-y-3">
+                                <input type="number" id="anteproyectoM2" placeholder="Superficie (m2)" class="w-full p-2 border rounded text-sm">
+                                <button onclick="calcAnteproyecto()" class="w-full bg-green-600 text-white font-bold py-2 rounded text-[10px] uppercase">Calcular e Insertar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: PRESUPUESTO -->
+            <section id="presupuesto" class="tab-content active">
+                <div class="no-print mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap gap-4 items-end">
+                    <div class="flex-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase">Cliente / Obra</label>
+                        <input type="text" id="dest-name-input" oninput="syncClient()" placeholder="Nombre del Cliente" class="w-full mt-1 p-2 bg-slate-50 border rounded text-sm outline-none">
+                    </div>
+                    <button onclick="addRow()" class="bg-slate-100 text-slate-600 h-[38px] px-4 rounded font-bold text-[10px] uppercase hover:bg-slate-200">+ Ítem Vacío</button>
+                </div>
+
+                <div class="bg-white p-12 rounded-lg shadow-2xl print-area mx-auto" id="invoice" style="max-width: 800px; border: 1px solid #eee;">
+                    <!-- Cabecera -->
+                    <div class="flex justify-between items-start border-b-2 border-slate-900 pb-8 mb-10">
+                        <div>
+                            <h1 class="text-4xl font-black text-slate-900 tracking-tighter uppercase mb-1 italic">Estudio Nelli</h1>
+                            <p class="text-blue-600 font-bold text-sm tracking-widest uppercase">Arquitecto Guillermo Eugenio Nelli</p>
+                            <p class="text-[10px] text-slate-400 mt-1 uppercase">Mat. 34337 | Mar del Plata</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="bg-slate-900 text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest mb-1 italic">Presupuesto N°</div>
+                            <div id="invoiceNumber" class="text-xl font-black text-slate-900 font-mono">001</div>
+                            <input type="date" id="currentDate" class="text-right outline-none text-[10px] font-bold text-slate-400 uppercase bg-transparent">
+                        </div>
+                    </div>
+
+                    <!-- Datos Cliente -->
+                    <div class="grid grid-cols-2 gap-8 mb-10">
+                        <div class="border-l-4 border-blue-600 pl-4">
+                            <h3 class="text-[9px] font-black text-slate-400 uppercase mb-1">Comitente</h3>
+                            <div id="dest-name-display" class="text-xl font-black text-slate-900 uppercase tracking-tighter">Nombre del Cliente</div>
+                            <input type="text" id="dest-project" placeholder="Referencia de Proyecto" class="text-sm font-medium block w-full outline-none text-slate-500 italic">
+                        </div>
+                    </div>
+
+                    <table class="w-full mb-10">
+                        <thead>
+                            <tr class="border-b-2 border-slate-900 text-[10px] font-black uppercase text-slate-900">
+                                <th class="py-3 px-2 text-left">Detalle Profesional</th>
+                                <th class="py-3 px-2 text-center w-16">Cant.</th>
+                                <th class="py-3 px-2 text-right w-32">Unitario</th>
+                                <th class="py-3 px-2 text-right w-32">Subtotal</th>
+                                <th class="no-print w-8"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="text-[10px] text-slate-500 italic leading-relaxed">
+                            <p class="font-black text-slate-900 not-italic uppercase text-[8px] mb-1 tracking-widest">Términos:</p>
+                            <p>• Los valores corresponden a honorarios profesionales mínimos sugeridos.</p>
+                            <p>• El presente presupuesto tiene una validez de 10 días debido a la volatilidad económica.</p>
+                            <p>• Forma de pago: 50% al inicio de tareas y 50% contra entrega de documentación.</p>
+                        </div>
+                        <div class="bg-slate-900 p-6 rounded-sm text-white text-right">
+                            <span class="text-[10px] uppercase font-black opacity-50 block mb-1 italic tracking-widest text-blue-300">Inversión Final</span>
+                            <span id="totalDisplay" class="text-3xl font-black font-mono text-white tracking-tighter">$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4 mt-8 no-print pb-20">
+                    <button onclick="prePrintAction()" class="bg-slate-900 text-white px-10 py-4 rounded-full font-black text-xs uppercase tracking-widest hover:scale-105 transition shadow-2xl border-2 border-slate-700">Imprimir / PDF</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // --- PROMETEO 1: LÓGICA DE CONTADOR ---
+        let counter = parseInt(localStorage.getItem('nelli_presu_count')) || 1;
+
+        function updateCounterDisplay() {
+            const formatted = counter.toString().padStart(3, '0');
+            document.getElementById('invoiceNumber').innerText = formatted;
+            document.getElementById('sidebarCounter').innerText = formatted;
+        }
+
+        function setManualCounter() {
+            const val = parseInt(document.getElementById('manualCounter').value);
+            if (val > 0) {
+                counter = val;
+                localStorage.setItem('nelli_presu_count', counter);
+                updateCounterDisplay();
+                alert("Contador actualizado a: " + val);
+            }
+        }
+
+        // --- MANEJO DE ARCHIVO (NOMBRE DINÁMICO) ---
+        function prePrintAction() {
+            const fecha = new Date().toISOString().split('T')[0]; // AAAA-MM-DD
+            const cliente = (document.getElementById('dest-name-input').value || "CLIENTE").replace(/\s+/g, '_').toUpperCase();
+            const nro = counter.toString().padStart(3, '0');
+            
+            // CAMBIA EL TITULO DE LA PÁGINA (Esto define el nombre del PDF en la mayoría de navegadores)
+            const nuevoNombre = `${fecha}_${cliente}_${nro}`;
+            const originalTitle = document.title;
+            document.title = nuevoNombre;
+
+            window.print();
+
+            // Preguntar si desea aumentar el contador después de imprimir
+            if(confirm("¿Se envió el presupuesto? ¿Deseas aumentar el contador para el próximo?")) {
+                counter++;
+                localStorage.setItem('nelli_presu_count', counter);
+                updateCounterDisplay();
+            }
+
+            document.title = originalTitle; // Restaurar título original
+        }
+
+        // --- RESTO DE LÓGICAS ---
+        const VALOR_GABINETE = 133500;
+        const VALOR_MEDICION_M2 = 10000;
+        const GESTION_MUNICIPAL = 600000;
+        const DIA_MEDICION_EXTRA = 120000;
+        const ANTEPROYECTO_BASE_100M2 = 1500000;
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function syncClient() {
+            document.getElementById('dest-name-display').innerText = document.getElementById('dest-name-input').value || "Nombre del Cliente";
+        }
+
+        function calcMedicion() {
+            const m2 = parseFloat(document.getElementById('medicionM2').value) || 0;
+            if (m2 <= 0) return;
+            let total = m2 * VALOR_MEDICION_M2;
+            let desc = `Relevamiento y Medición de obra (${m2} m2)`;
+            if (document.getElementById('chkGestion').checked) { total += GESTION_MUNICIPAL; desc += " + Gestión Municipal"; }
+            if (document.getElementById('chkDiaMedicion').checked) { total += DIA_MEDICION_EXTRA; desc += " + Jornada técnica in-situ"; }
+            addRow(desc, total);
+            showTab('presupuesto');
+        }
+
+        function calcAnteproyecto() {
+            const m2 = parseFloat(document.getElementById('anteproyectoM2').value) || 0;
+            if (m2 <= 0) return;
+            const total = (m2 * ANTEPROYECTO_BASE_100M2) / 100;
+            addRow(`Anteproyecto Arquitectónico Unifamiliar (${m2} m2)`, total);
+            showTab('presupuesto');
+        }
+
+        function addRow(name = "", price = 0) {
+            const tbody = document.getElementById('itemsBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="py-4 px-2"><input type="text" value="${name}" class="w-full outline-none bg-transparent text-sm font-bold text-slate-800"></td>
+                <td class="py-4 px-2 text-center"><input type="number" value="1" class="qty w-full text-center outline-none bg-slate-50 rounded p-1 text-sm"></td>
+                <td class="py-4 px-2 text-right"><input type="number" value="${price}" class="price w-full text-right outline-none bg-slate-50 rounded p-1 text-sm font-mono"></td>
+                <td class="py-4 px-2 text-right font-black text-slate-900 text-sm total-row">${formatCurrency(price)}</td>
+                <td class="no-print text-center"><button onclick="this.parentElement.parentElement.remove(); calcTotal();" class="text-red-300 font-bold">×</button></td>
+            `;
+            tbody.appendChild(row);
+            calcTotal();
+        }
+
+        function calcTotal() {
+            let total = 0;
+            document.querySelectorAll('#itemsBody tr').forEach(row => {
+                const q = row.querySelector('.qty').value || 0;
+                const p = row.querySelector('.price').value || 0;
+                const res = q * p;
+                row.querySelector('.total-row').innerText = formatCurrency(res);
+                total += res;
+            });
+            document.getElementById('totalDisplay').innerText = formatCurrency(total);
+        }
+
+        function formatCurrency(n) { return '$ ' + parseFloat(n).toLocaleString('es-AR', {minimumFractionDigits: 2}); }
+        document.addEventListener('input', (e) => { if(e.target.classList.contains('qty') || e.target.classList.contains('price')) calcTotal(); });
+
+        // Init
+        document.getElementById('currentDate').valueAsDate = new Date();
+        updateCounterDisplay();
+    </script>
+</body>
+</html>

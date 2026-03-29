@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | Workflow AutoCAD PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --text-secondary: #666666;
+            --border: #eeeeee;
+            --accent-pro: #FFD700; /* Amarillo Técnico */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fafafa; color: var(--text); -webkit-font-smoothing: antialiased; }
+
+        /* --- LAYOUT DE CHECKOUT --- */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        /* --- SECCIÓN IZQUIERDA: FORMULARIO --- */
+        .checkout-main {
+            padding: 80px 10%;
+            border-right: 1px solid var(--border);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #888;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 60px;
+            transition: 0.3s;
+        }
+        .back-link:hover { color: #000; }
+
+        h1 { font-size: 2.5rem; letter-spacing: -2px; margin-bottom: 40px; }
+
+        .form-section { margin-bottom: 40px; }
+        .form-section h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: #888; }
+
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input {
+            width: 100%;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--accent-pro); }
+
+        /* --- SECCIÓN DERECHA: RESUMEN --- */
+        .checkout-summary {
+            padding: 80px 10%;
+            background: #fdfdfd;
+        }
+
+        .item-card {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        .item-thumb {
+            width: 80px; height: 100px;
+            background: #000; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent-pro); font-size: 9px; font-weight: 800; text-align: center;
+            line-height: 1.2; border: 1px solid #222;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #666;
+        }
+        .price-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #000;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        /* --- BOTÓN MERCADO PAGO --- */
+        .mp-button {
+            width: 100%;
+            background: #000; /* Negro para mantener estilo Pro */
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #000;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.4s;
+            margin-top: 40px;
+            text-decoration: none;
+        }
+        .mp-button:hover {
+            background: var(--accent-pro);
+            color: #000;
+            border-color: var(--accent-pro);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.2);
+        }
+        .mp-logo { height: 18px; filter: brightness(0) invert(1); }
+        .mp-button:hover .mp-logo { filter: none; }
+
+        @media (max-width: 900px) {
+            .checkout-container { grid-template-columns: 1fr; }
+            .checkout-summary { order: -1; padding: 40px 10%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="checkout-container">
+    <!-- IZQUIERDA: DATOS -->
+    <main class="checkout-main">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al sitio</a>
+        
+        <h1>Finalizar Compra PRO</h1>
+        
+        <div class="form-section">
+            <h3>Tus datos de acceso</h3>
+            <div class="input-grid">
+                <input type="text" placeholder="Nombre completo">
+                <input type="email" placeholder="Correo electrónico">
+            </div>
+            <p style="font-size: 12px; color: #999; margin-top: 15px;">A este correo se enviarán las credenciales de descarga del Workflow (.DWT + .CTB).</p>
+        </div>
+
+        <div class="form-section">
+            <h3>Método de pago</h3>
+            <!-- Botón que conecta con MercadoPago -->
+            <a href="TU_LINK_DE_PAGO_WORKFLOW_MP" class="mp-button">
+                <span>Pagar con Mercado Pago</span>
+                <img src="https://logotipous.com/wp-content/uploads/2021/11/Mercado-Pago-Logo.png" class="mp-logo" alt="MP">
+            </a>
+            <p style="text-align: center; font-size: 13px; color: #888; margin-top: 20px;">
+                <i class="fa-solid fa-shield-halved"></i> Licencia de uso profesional permanente
+            </p>
+        </div>
+    </main>
+
+    <!-- DERECHA: RESUMEN -->
+    <aside class="checkout-summary">
+        <h3 style="margin-bottom: 30px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Resumen del recurso</h3>
+        <div class="item-card">
+            <div class="item-thumb">WORKFLOW<br>AUTOCAD<br>PRO</div>
+            <div>
+                <h4 style="font-size: 16px;">Plantilla CAD Integral</h4>
+                <p style="font-size: 12px; color: #888;">Bloques Dinámicos + CTB + Template</p>
+            </div>
+        </div>
+
+        <div class="price-row">
+            <span>Valor del Recurso</span>
+            <span id="subtotal">ARS $ --.---</span>
+        </div>
+        <div class="price-row">
+            <span>Actualizaciones v1.x</span>
+            <span style="color: var(--accent-pro); font-weight: 600;">Gratis</span>
+        </div>
+        <div class="price-total">
+            <span>Total</span>
+            <span id="total-final">ARS $ --.---</span>
+        </div>
+
+        <div style="margin-top: 60px; padding: 30px; background: #f0f0f0; border-radius: 20px;">
+            <p style="font-size: 13px; color: #666; line-height: 1.6;">
+                <strong>Entrega inmediata:</strong> Una vez procesado el pago, recibirás un archivo comprimido (.ZIP) con toda la documentación técnica y el manual de instalación del Workflow.
+            </p>
+        </div>
+    </aside>
+</div>
+
+<script>
+    // Lógica para sincronizar el precio del Workflow (U$S 45.00)
+    const usdPricePro = 45.00;
+    const arsExchange = 1180; 
+    const arsTotalPro = Math.round(usdPricePro * arsExchange).toLocaleString('es-AR');
+    
+    document.getElementById('subtotal').innerText = `ARS $${arsTotalPro}`;
+    document.getElementById('total-final').innerText = `ARS$${arsTotalPro}`;
+</script>
+
+</body>
+</html>

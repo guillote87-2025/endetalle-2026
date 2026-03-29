@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | enDetalle Workflow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --text-secondary: #666666;
+            --border: #eeeeee;
+            --cad-accent: #00f2fe; /* Mantenemos el acento técnico para la plantilla */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fff; color: var(--text); -webkit-font-smoothing: antialiased; }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- COLUMNA IZQUIERDA (DATOS) --- */
+        .checkout-main { padding: 80px 10%; border-right: 1px solid var(--border); }
+        
+        .back-link {
+            text-decoration: none; color: #888; font-size: 11px; text-transform: uppercase;
+            letter-spacing: 2px; display: inline-flex; align-items: center; gap: 10px;
+            margin-bottom: 60px; transition: 0.3s;
+        }
+        .back-link:hover { color: #000; }
+
+        h1 { font-size: 2.5rem; letter-spacing: -2px; margin-bottom: 40px; }
+
+        .form-section { margin-bottom: 50px; }
+        .form-section h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; color: #999; }
+
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        input {
+            width: 100%; padding: 18px; border: 1px solid var(--border);
+            border-radius: 10px; font-family: inherit; font-size: 14px;
+            outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: #000; }
+
+        /* --- COLUMNA DERECHA (RESUMEN) --- */
+        .checkout-summary { padding: 80px 10%; background: #fbfbfb; }
+        
+        /* Estilo de los Items en el Carrito */
+        .cart-item {
+            display: flex; gap: 20px; align-items: center;
+            padding-bottom: 25px; border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+        .item-thumb {
+            width: 70px; height: 90px; background: #000; border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 9px; font-weight: 800; text-align: center;
+            line-height: 1.2; text-transform: uppercase;
+        }
+        .item-thumb.cad { background: #0a0e14; border: 1px solid #333; color: var(--cad-accent); }
+
+        .item-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+        .item-info p { font-size: 12px; color: #888; }
+
+        /* Desgloses de precio */
+        .price-details { margin-top: 40px; }
+        .price-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #666; }
+        .price-total {
+            display: flex; justify-content: space-between;
+            margin-top: 25px; padding-top: 25px; border-top: 1px solid #000;
+            font-size: 22px; font-weight: 800; letter-spacing: -1px;
+        }
+
+        /* Botón Mercado Pago Estilizado */
+        .btn-pay {
+            width: 100%; background: #000; color: #fff; padding: 22px;
+            border-radius: 12px; border: none; font-size: 16px; font-weight: 700;
+            cursor: pointer; transition: 0.4s; margin-top: 40px;
+            text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-pay:hover { transform: translateY(-3px); background: #333; }
+        .btn-pay img { height: 18px; filter: brightness(0) invert(1); } /* MP Logo en Blanco */
+
+        @media (max-width: 1000px) {
+            .checkout-container { grid-template-columns: 1fr; }
+            .checkout-summary { order: -1; padding: 50px 10%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="checkout-container">
+    <!-- SECCIÓN IZQUIERDA -->
+    <main class="checkout-main">
+        <a href="javascript:history.back()" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver a la selección</a>
+        
+        <h1>Confirmar orden</h1>
+        
+        <div class="form-section">
+            <h3>1. Datos del Profesional</h3>
+            <div class="input-grid">
+                <input type="text" placeholder="Nombre y Apellido">
+                <input type="email" placeholder="Email de descarga">
+            </div>
+            <p style="font-size: 11px; color: #aaa; margin-top: 15px; font-family: 'JetBrains Mono';">
+                [INFO] Los archivos se vincularán permanentemente a este correo.
+            </p>
+        </div>
+
+        <div class="form-section">
+            <h3>2. Procesar Pago</h3>
+            <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Serás redirigido a la plataforma segura de Mercado Pago para finalizar la transacción.</p>
+            
+            <a href="#" class="btn-pay">
+                <span>Pagar Pedido con</span>
+                <img src="https://logotipous.com/wp-content/uploads/2021/11/Mercado-Pago-Logo.png" alt="Mercado Pago">
+            </a>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px; opacity: 0.3;">
+                <i class="fa-brands fa-cc-visa fa-xl"></i>
+                <i class="fa-brands fa-cc-mastercard fa-xl"></i>
+                <i class="fa-solid fa-shield-check fa-xl"></i>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECCIÓN DERECHA (RESUMEN DINÁMICO) -->
+    <aside class="checkout-summary">
+        <h3>Tu Selección</h3>
+        
+        <!-- Producto 1: enDetalle 1.14 -->
+        <div class="cart-item" id="item-ebook">
+            <div class="item-thumb">enDetalle<br>1.14</div>
+            <div class="item-info">
+                <h4>Edición 1.14 (Ebook)</h4>
+                <p>Detalles Constructivos PDF HD</p>
+                <p style="margin-top: 5px; font-weight: 600; color: #000;">ARS $35.388</p>
+            </div>
+        </div>
+
+        <!-- Producto 2: Plantilla AutoCAD (Nueva Sección) -->
+        <div class="cart-item" id="item-cad">
+            <div class="item-thumb cad">CAD<br>WF 2.0</div>
+            <div class="item-info">
+                <h4>Plantilla AutoCAD Workflow</h4>
+                <p>.DWG + .CTB + Manual de Capas</p>
+                <p style="margin-top: 5px; font-weight: 600; color: #000;">ARS $15.500</p>
+            </div>
+        </div>
+
+        <div class="price-details">
+            <div class="price-row">
+                <span>Subtotal Neto</span>
+                <span id="subtotal">ARS $50.888</span>
+            </div>
+            <div class="price-row">
+                <span>Acceso de por vida</span>
+                <span style="color: #00b300;">Bonificado</span>
+            </div>
+            <div class="price-total">
+                <span>Total Final</span>
+                <span id="total-final">ARS $50.888</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; padding: 25px; border: 1px dashed #ccc; border-radius: 12px;">
+            <p style="font-size: 12px; color: #888; line-height: 1.6;">
+                <i class="fa-solid fa-circle-info"></i> Una vez aprobado el pago, recibirás un archivo <strong>ZIP</strong> con la plantilla y el PDF de la edición técnica. Revisa tu carpeta de correo no deseado (Spam).
+            </p>
+        </div>
+    </aside>
+</div>
+
+<script>
+    // Aquí podrías agregar lógica para ocultar/mostrar items según qué botón clickeó el usuario
+    // Ejemplo: Si el usuario solo compró AutoCAD, ocultamos el Ebook.
+    const urlParams = new URLSearchParams(window.location.search);
+    const product = urlParams.get('p');
+
+    if (product === 'cad') {
+        document.getElementById('item-ebook').style.display = 'none';
+        document.getElementById('subtotal').innerText = 'ARS $15.500';
+        document.getElementById('total-final').innerText = 'ARS $15.500';
+    } else if (product === 'ebook') {
+        document.getElementById('item-cad').style.display = 'none';
+        document.getElementById('subtotal').innerText = 'ARS $35.388';
+        document.getElementById('total-final').innerText = 'ARS $35.388';
+    }
+</script>
+
+</body>
+</html>

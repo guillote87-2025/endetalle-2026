@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Cliente | enDetalle 1.14</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --accent: #FFD700;
+            --border: #eeeeee;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fff; height: 100vh; overflow: hidden; }
+
+        .auth-container { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; }
+
+        /* Lado Visual */
+        .auth-visual {
+            background: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1470&auto=format&fit=crop') center/cover;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 60px;
+            overflow: hidden;
+        }
+
+        .auth-visual::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            z-index: 1;
+        }
+
+        .visual-content { position: relative; z-index: 2; color: #fff; }
+
+        /* Lado Formulario */
+        .auth-form-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 15%;
+            background: #fff;
+            position: relative;
+        }
+
+        .reveal { opacity: 0; transform: translateY(20px); }
+
+        .auth-tabs {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .tab-btn {
+            background: none; border: none; padding-bottom: 15px;
+            font-family: inherit; font-weight: 700; font-size: 13px;
+            text-transform: uppercase; letter-spacing: 1px;
+            color: #ccc; cursor: pointer; transition: 0.3s;
+        }
+
+        .tab-btn.active { color: #000; }
+        
+        .tab-indicator {
+            position: absolute;
+            bottom: -1px; left: 0;
+            width: 75px; height: 2px;
+            background: var(--accent);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Contenedor de Formulario Dinámico */
+        .form-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            min-height: 380px; /* Evita el salto visual */
+        }
+
+        .auth-form {
+            width: 100%;
+            transition: 0.5s ease;
+        }
+
+        /* Estado Oculto */
+        .hidden {
+            display: none;
+            opacity: 0;
+        }
+
+        input {
+            width: 100%; padding: 18px; border: 1px solid var(--border);
+            border-radius: 12px; font-family: inherit; font-size: 15px;
+            outline: none; transition: 0.3s; background: #fafafa;
+        }
+
+        input:focus { border-color: var(--accent); background: #fff; }
+
+        .btn-submit {
+            width: 100%; padding: 20px; background: #000; color: #fff;
+            border: none; border-radius: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            cursor: pointer; transition: 0.3s; margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent); color: #000;
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        @media (max-width: 1024px) {
+            .auth-visual { display: none; }
+            .auth-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-visual">
+        <div class="visual-content reveal">
+            <p style="color: var(--accent); font-family: 'JetBrains Mono'; font-size: 11px; letter-spacing: 3px; margin-bottom: 10px;">PRO ACCESS</p>
+            <h2 style="font-size: 3rem; letter-spacing: -2px; line-height: 0.9;">Arquitectura<br>de alto rendimiento.</h2>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-header reveal">
+            <h1 id="main-title" style="font-size: 2.5rem; letter-spacing: -2px;">Bienvenido</h1>
+            <p id="main-subtitle" style="color: #888; margin-top: 5px;">Ingresa a tu cuenta para descargar el material.</p>
+        </div>
+
+        <div class="auth-tabs reveal" style="margin-top: 40px;">
+            <button class="tab-btn active" id="btn-login" onclick="toggleAuth('login')">Ingresar</button>
+            <button class="tab-btn" id="btn-register" onclick="toggleAuth('register')">Registro</button>
+            <div class="tab-indicator" id="indicator"></div>
+        </div>
+
+        <div class="form-wrapper reveal">
+            <!-- LOGIN -->
+            <form id="login-form" class="auth-form">
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; font-size: 10px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">Email</label>
+                    <input type="email" placeholder="arquitecto@estudio.com">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; font-size: 10px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">Password</label>
+                    <input type="password" placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit">Entrar al panel</button>
+            </form>
+
+            <!-- REGISTRO -->
+            <form id="register-form" class="auth-form hidden">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <div>
+                        <label style="display:block; font-size: 10px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">Nombre</label>
+                        <input type="text" placeholder="Tu nombre">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size: 10px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">Apellido</label>
+                        <input type="text" placeholder="Tu apellido">
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; font-size: 10px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">Email Profesional</label>
+                    <input type="email" placeholder="correo@estudio.com">
+                </div>
+                <button type="submit" class="btn-submit">Crear cuenta</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+    // Animación inicial
+    gsap.to(".reveal", { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 });
+
+    function toggleAuth(mode) {
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const indicator = document.getElementById('indicator');
+        const btnLogin = document.getElementById('btn-login');
+        const btnRegister = document.getElementById('btn-register');
+        const title = document.getElementById('main-title');
+
+        if (mode === 'register') {
+            // UI Updates
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            indicator.style.left = btnRegister.offsetLeft + "px";
+            indicator.style.width = btnRegister.offsetWidth + "px";
+            btnLogin.classList.remove('active');
+            btnRegister.classList.add('active');
+            title.innerText = "Nueva Cuenta";
+
+            // Animación
+            gsap.from(registerForm, { opacity: 0, x: 20, duration: 0.4 });
+        } else {
+            // UI Updates
+            registerForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+            indicator.style.left = btnLogin.offsetLeft + "px";
+            indicator.style.width = btnLogin.offsetWidth + "px";
+            btnRegister.classList.remove('active');
+            btnLogin.classList.add('active');
+            title.innerText = "Bienvenido";
+
+            // Animación
+            gsap.from(loginForm, { opacity: 0, x: -20, duration: 0.4 });
+        }
+    }
+</script>
+
+</body>
+</html>

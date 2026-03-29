@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | enDetalle 1.14</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --text-secondary: #666666;
+            --border: #eeeeee;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fafafa; color: var(--text); -webkit-font-smoothing: antialiased; }
+
+        /* --- LAYOUT DE CHECKOUT --- */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        /* --- SECCIÓN IZQUIERDA: FORMULARIO --- */
+        .checkout-main {
+            padding: 80px 10%;
+            border-right: 1px solid var(--border);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #888;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 60px;
+            transition: 0.3s;
+        }
+        .back-link:hover { color: #000; }
+
+        h1 { font-size: 2.5rem; letter-spacing: -2px; margin-bottom: 40px; }
+
+        .form-section { margin-bottom: 40px; }
+        .form-section h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: #888; }
+
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input {
+            width: 100%;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus { border-color: #000; }
+
+        /* --- SECCIÓN DERECHA: RESUMEN --- */
+        .checkout-summary {
+            padding: 80px 10%;
+            background: #fdfdfd;
+        }
+
+        .item-card {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        .item-thumb {
+            width: 80px; height: 100px;
+            background: #000; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 10px; font-weight: 800; text-align: center;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #666;
+        }
+        .price-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #000;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        /* --- BOTÓN MERCADO PAGO --- */
+        .mp-button {
+            width: 100%;
+            background: #009EE3; /* Color oficial MP */
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.4s;
+            margin-top: 40px;
+            text-decoration: none;
+        }
+        .mp-button:hover {
+            background: #007EB5;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,158,227,0.2);
+        }
+        .mp-logo { height: 20px; }
+
+        @media (max-width: 900px) {
+            .checkout-container { grid-template-columns: 1fr; }
+            .checkout-summary { order: -1; padding: 40px 10%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="checkout-container">
+    <!-- IZQUIERDA: DATOS -->
+    <main class="checkout-main">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al sitio</a>
+        
+        <h1>Información de entrega</h1>
+        
+        <div class="form-section">
+            <h3>Tus datos</h3>
+            <div class="input-grid">
+                <input type="text" placeholder="Nombre completo">
+                <input type="email" placeholder="Correo electrónico">
+            </div>
+            <p style="font-size: 12px; color: #999; margin-top: 15px;">A este correo se enviará el enlace de descarga de la Edición 1.14.</p>
+        </div>
+
+        <div class="form-section">
+            <h3>Método de pago</h3>
+            <!-- Botón que conecta con MercadoPago -->
+            <a href="TU_LINK_DE_PAGO_MP" class="mp-button">
+                <span>Pagar con Mercado Pago</span>
+                <img src="https://logotipous.com/wp-content/uploads/2021/11/Mercado-Pago-Logo.png" class="mp-logo" alt="MP">
+            </a>
+            <p style="text-align: center; font-size: 13px; color: #888; margin-top: 20px;">
+                <i class="fa-solid fa-lock"></i> Pago procesado de forma segura
+            </p>
+        </div>
+    </main>
+
+    <!-- DERECHA: RESUMEN -->
+    <aside class="checkout-summary">
+        <h3>Tu pedido</h3>
+        <div class="item-card">
+            <div class="item-thumb">enDetalle<br>1.14</div>
+            <div>
+                <h4 style="font-size: 16px;">Ebook: Edición 1.14</h4>
+                <p style="font-size: 12px; color: #888;">Licencia Profesional Técnica</p>
+            </div>
+        </div>
+
+        <div class="price-row">
+            <span>Subtotal</span>
+            <span id="subtotal">ARS $35.388</span>
+        </div>
+        <div class="price-row">
+            <span>Impuestos (IVA)</span>
+            <span>Incluido</span>
+        </div>
+        <div class="price-total">
+            <span>Total</span>
+            <span id="total-final">ARS $35.388</span>
+        </div>
+
+        <div style="margin-top: 60px; padding: 30px; background: #fff; border: 1px solid var(--border); border-radius: 20px;">
+            <p style="font-size: 13px; color: #666; line-height: 1.6;">
+                <strong>Importante:</strong> Al completar el pago, recibirás un correo automático con el acceso al material. Si tienes una cuenta creada, el recurso se habilitará en tu panel de usuario.
+            </p>
+        </div>
+    </aside>
+</div>
+
+<script>
+    // Lógica para sincronizar el precio con el que definimos antes
+    const usdPrice = 29.99;
+    const arsExchange = 1180; 
+    const arsTotal = Math.round(usdPrice * arsExchange).toLocaleString('es-AR');
+    
+    document.getElementById('subtotal').innerText = `ARS $${arsTotal}`;
+    document.getElementById('total-final').innerText = `ARS$${arsTotal}`;
+</script>
+
+</body>
+</html>
